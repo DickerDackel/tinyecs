@@ -353,7 +353,7 @@ def remove_system(fn: SystemFunction) -> None:
         pass
 
 
-def add_system_to_domain(domain: DomainID, system: SystemFunction, after=None) -> None:
+def add_system_to_domain(domain: DomainID, *system: SystemFunction, after=None) -> None:
     """Create or extend a domain with the given system.
 
     :param system: The system function
@@ -365,15 +365,16 @@ def add_system_to_domain(domain: DomainID, system: SystemFunction, after=None) -
     .. important:: The system must first be registered with add_system.
     """
 
-    if system not in sidx:
-        raise UnknownSystemError(f'system {system} is not registered')
-    if domain not in didx:
-        didx[domain] = []
+    for s in system:
+        if s not in sidx:
+            raise UnknownSystemError(f'system {s} is not registered')
+        if domain not in didx:
+            didx[domain] = []
 
-    try:
-        didx[domain].insert(didx[domain].index(after) + 1, system)
-    except ValueError:
-        didx[domain].append(system)
+        try:
+            didx[domain].insert(didx[domain].index(after) + 1, s)
+        except ValueError:
+            didx[domain].append(s)
 
 
 def remove_system_from_domain(domain: DomainID, system: SystemFunction) -> None:

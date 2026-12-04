@@ -340,8 +340,7 @@ def test_stable_domain_order():
     ecs.add_system(dummy_system2b, 'dummy_comp')
     ecs.add_system(dummy_system3, 'dummy_comp')
 
-    ecs.add_system_to_domain('ze_domain', dummy_system1a)
-    ecs.add_system_to_domain('ze_domain', dummy_system2a)
+    ecs.add_system_to_domain('ze_domain', dummy_system1a, dummy_system2a)
     assert ecs.didx['ze_domain'] == [dummy_system1a, dummy_system2a]
 
     ecs.add_system_to_domain('ze_domain', dummy_system1b, after=dummy_system1a)

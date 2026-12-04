@@ -1,3 +1,7 @@
+# v0.5.3a
+
+- add_system_to_domain accepts *args
+
 # v0.5.3
 
 - doc hint that run_all_systems might be flaky
