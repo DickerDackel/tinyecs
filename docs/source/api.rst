@@ -39,6 +39,7 @@ Running systems in bulk
 
 .. autofunction:: tinyecs.add_system_to_domain
 .. autofunction:: tinyecs.remove_system_from_domain
+.. autofunction:: tinyecs.remove_domain
 .. autofunction:: tinyecs.run_domain
 
 Other helpers

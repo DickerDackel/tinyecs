@@ -14,10 +14,11 @@ __all__ = ['Component', 'ComponentID', 'DomainID', 'EntityID',
            'create_entity', 'eid_has', 'eid_of_comp', 'eids_by_cids',
            'eids_by_property', 'has', 'has_property', 'healthcheck',
            'purge_by_property', 'remove_archetype', 'remove_component',
-           'remove_entity', 'remove_from_archetype', 'remove_property',
-           'remove_system', 'remove_system_from_domain', 'reset',
-           'run_all_systems', 'run_bulk_system', 'run_domain', 'run_system',
-           'set_properties', 'set_property', 'update_component',]
+           'remove_domain', 'remove_entity', 'remove_from_archetype',
+           'remove_property', 'remove_system', 'remove_system_from_domain',
+           'reset', 'run_all_systems', 'run_bulk_system', 'run_domain',
+           'run_system', 'set_properties', 'set_property',
+           'update_component',]
 
 type EntityID = Hashable
 type ComponentID = Hashable
@@ -352,7 +353,7 @@ def remove_system(fn: SystemFunction) -> None:
         pass
 
 
-def add_system_to_domain(domain: DomainID, system: SystemFunction) -> None:
+def add_system_to_domain(domain: DomainID, system: SystemFunction, after=None) -> None:
     """Create or extend a domain with the given system.
 
     :param system: The system function
@@ -367,8 +368,12 @@ def add_system_to_domain(domain: DomainID, system: SystemFunction) -> None:
     if system not in sidx:
         raise UnknownSystemError(f'system {system} is not registered')
     if domain not in didx:
-        didx[domain] = set()
-    didx[domain].add(system)
+        didx[domain] = []
+
+    try:
+        didx[domain].insert(didx[domain].index(after) + 1, system)
+    except ValueError:
+        didx[domain].append(system)
 
 
 def remove_system_from_domain(domain: DomainID, system: SystemFunction) -> None:
@@ -384,6 +389,21 @@ def remove_system_from_domain(domain: DomainID, system: SystemFunction) -> None:
         return
     try:
         didx[domain].remove(system)
+    except ValueError:
+        pass
+
+
+def remove_domain(domain: DomainID) -> None:
+    """Remove the given domain.
+
+    :param domain: The domain to remove
+    :return: None
+
+    .. note:: A non existing domain is silently ignored
+    """
+
+    try:
+        del didx[domain]
     except KeyError:
         pass
 

@@ -326,6 +326,44 @@ def test_run_domain():
     assert res == {}
 
 
+def test_stable_domain_order():
+    def dummy_system1b(eid, comp): pass
+    def dummy_system1a(eid, comp): pass
+    def dummy_system2a(eid, comp): pass
+    def dummy_system2b(eid, comp): pass
+    def dummy_system3(eid, comp): pass
+
+    ecs.reset()
+    ecs.add_system(dummy_system1a, 'dummy_comp')
+    ecs.add_system(dummy_system1b, 'dummy_comp')
+    ecs.add_system(dummy_system2a, 'dummy_comp')
+    ecs.add_system(dummy_system2b, 'dummy_comp')
+    ecs.add_system(dummy_system3, 'dummy_comp')
+
+    ecs.add_system_to_domain('ze_domain', dummy_system1a)
+    ecs.add_system_to_domain('ze_domain', dummy_system2a)
+    assert ecs.didx['ze_domain'] == [dummy_system1a, dummy_system2a]
+
+    ecs.add_system_to_domain('ze_domain', dummy_system1b, after=dummy_system1a)
+    assert ecs.didx['ze_domain'] == [dummy_system1a, dummy_system1b, dummy_system2a]
+
+    ecs.add_system_to_domain('ze_domain', dummy_system2b, after=dummy_system2a)
+    assert ecs.didx['ze_domain'] == [dummy_system1a, dummy_system1b, dummy_system2a, dummy_system2b]
+
+
+def test_remove_domain():
+    def dummy_system(eid, comp): pass
+
+    ecs.reset()
+    ecs.add_system(dummy_system, 'dummy_comp')
+
+    ecs.add_system_to_domain('ze_domain', dummy_system)
+    ecs.remove_domain('ze_domain')
+    assert 'ze_domain' not in ecs.didx
+
+    ecs.remove_domain('ze_domain')
+
+
 def test_eid_has():
     ecs.reset()
     e1, e2 = setup()
