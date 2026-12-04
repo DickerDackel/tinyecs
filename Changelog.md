@@ -1,3 +1,9 @@
+# v0.5.3
+
+- doc hint that run_all_systems might be flaky
+- Stable domain run order
+
+
 # v0.5.2 - Reworked the oidx
 
 A nasty edge case in the oidx lead to a complete rework.
