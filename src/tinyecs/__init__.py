@@ -657,6 +657,14 @@ def run_all_systems(**kwargs) -> dict[SystemFunction, _RunSystemResult]:
 
     This calls above run_system for all registered systems with their
     appropriate components.
+
+    .. important:: If you pass kwargs to ``run_all_systems``, naturally all
+       systems have to accept kwargs.  This is in the responsibility of the
+       programmer.
+
+       This function is provided for very simple use cases, use either well
+       ordered lists of ``run_system`` calls or the domain system, which will
+       be much less error prone.
     """
 
     return {fn: run_system(fn, *comps, **kwargs)
