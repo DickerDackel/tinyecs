@@ -48,3 +48,6 @@ testpaths = [
 [tool.basedpyright]
 reportAny = false
 reportExplicitAny = false
+
+[pycodestyle]
+ignore = ['E271', 'E272']
