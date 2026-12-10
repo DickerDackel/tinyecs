@@ -356,7 +356,8 @@ def remove_system(fn: SystemFunction) -> None:
 def add_system_to_domain(domain: DomainID, *system: SystemFunction, after=None) -> None:
     """Create or extend a domain with the given system.
 
-    :param system: The system function
+    :param *system: The system function(s)
+    :param after: Insert the new system after an already existing one
     :return: None
 
     Domains are collections of systems that can run with a single function
